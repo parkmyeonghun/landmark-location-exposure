@@ -4,6 +4,8 @@
 |---|---|---|
 | 건국대학교 기계학습 | 2026.09 – | 팀 프로젝트 — 모델 비교 실험, 가림(occlusion) 실험 설계·분석, 팀 데이터 형식·일정 관리 |
 
+> 원 작업은 위 기간에 진행했고, 공개용으로 코드와 문서를 정리해 2026.12에 올렸습니다.
+
 SNS 사진은 배경만으로도 촬영 위치가 드러날 수 있습니다.
 이 프로젝트는 CNN이 장소를 알아보는 **시각 단서가 어디에 있는지** 찾고, **어디를 얼마나 가려야 위치 노출을 막을 수 있는지** 정량적으로 분석합니다.
 이 저장소는 그 첫 단계인 랜드마크 인식 모델 구축과 학습 방식 비교 실험을 담고 있습니다.
@@ -57,7 +59,7 @@ B와 C의 차이(0.23%p)가 선택 규칙의 동률 범위 안에 있어, 학습
 ## 실행
 
 Google Colab(GPU)에서 `notebooks/resnet50_transfer_experiments.ipynb`를 순서대로 실행합니다.
-`DATA_ROOT` 아래에 `Train/`, `Val/`, `Test/` 폴더와 장소별 하위 폴더를 두면 됩니다. 데이터는 용량 문제로 포함하지 않았습니다.
+데이터는 용량 문제로 포함하지 않았습니다. [Google Landmarks Dataset v2](https://github.com/cvdfoundation/google-landmark)에서 위 15곳의 이미지를 내려받아 `Train/`, `Val/`, `Test/` 폴더 아래 장소별 하위 폴더(폴더 이름 = 라벨)로 나눠 두고, 노트북의 `DATA_ROOT`를 그 경로로 바꾸면 됩니다. 기본값은 Colab에서 구글 드라이브를 연결한 경로(`/content/drive/MyDrive/landmark_data`)입니다.
 
 ```bash
 pip install -r requirements.txt
